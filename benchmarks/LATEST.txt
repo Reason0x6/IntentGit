@@ -1,0 +1,1 @@
+500 intents: cold=1290.9ms warm=113.8ms speedup=11.34x

@@ -1,0 +1,9 @@
+intent PAY-142 {
+  summary "Prevent duplicate payment creation by requiring idempotency";
+  owns ["src/payments.py"];
+  requires file_exists("src/payments.py");
+  requires contains("src/payments.py", "idempotency_key");
+  forbids contains("src/payments.py", "TODO");
+  evidence test("tests/test_payments.py");
+  meta ticket = "PAY-142";
+}
